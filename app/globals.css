@@ -1,26 +1,116 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   MILA V. STUDIO — Design System
+   Tailwind CSS v4
+   ============================================================ */
+
+@theme {
+  /* ---------- Primary brand colors ---------- */
+  --color-bone:      #F5F2EA;
+  --color-bone-soft: #EDE9E0;
+  --color-espresso:  #25231F;
+  --color-gold:      #C2A875;
+
+  /* ---------- Supporting colors ---------- */
+  --color-stone:     #716B62;
+  --color-border:    #DCD7CD;
+  --color-white:     #FFFFFF;
+
+  /* ---------- Legacy colors ---------- */
+  --color-teal:      #1E3A3A;
+  --color-clay:      #A8614B;
+
+  /* ---------- Radius ---------- */
+  --radius-quiet: 2px;
+  --radius-soft: 4px;
+
+  /* ---------- Easing ---------- */
+  --ease-quiet: cubic-bezier(.22, .61, .36, 1);
 }
+
+/* ---------- Typography ---------- */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   Base layer
+   ============================================================ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-espresso);
+    outline-offset: 5px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-espresso);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   Utilities — reveal animation
+   ============================================================ */
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.8s var(--ease-quiet),
+      transform 0.8s var(--ease-quiet);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
