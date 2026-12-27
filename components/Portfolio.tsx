@@ -6,20 +6,21 @@ import { useReveal } from "@/hooks/useReveal";
 const projects = [
   {
     id: "by-grace",
-    name: "By Grace",
+    name: "ByGrace",
     industry: "Skateboarding & Retail",
     image: "/images/projects/grace.webp",
-    alt: "By Grace skateboard company e-commerce website",
+    alt: "ByGrace skateboard company e-commerce website",
     objective:
       "Create a digital presence that brings together the company's products, skate team, videos, and community.",
     solution:
-      "A custom-developed e-commerce platform combining an online storefront with content management and administrative functionality.",
+      "A custom-developed e-commerce website combining an online storefront, integrated Stripe checkout, and a secured admin dashboard for managing team members and video content.",
     features: [
       "Custom e-commerce storefront",
       "Stripe payment integration",
       "Product catalog and checkout",
-      "Administrative dashboard",
-      "Team profiles and multimedia content",
+      "Secured admin dashboard",
+      "Team member management",
+      "Video content management",
     ],
     technologies: [
       "Custom Development",
@@ -27,6 +28,7 @@ const projects = [
       "Stripe",
       "E-commerce",
     ],
+    liveUrl: "https://by-grace-six.vercel.app/",
   },
   {
     id: "fawkyumean",
@@ -51,6 +53,7 @@ const projects = [
       "Headless Shopify",
       "E-commerce",
     ],
+    liveUrl: null,
   },
   {
     id: "quesadilla-calling",
@@ -74,6 +77,7 @@ const projects = [
       "E-commerce",
       "Service-Based Website",
     ],
+    liveUrl: null,
   },
 ];
 
@@ -93,7 +97,7 @@ function PortfolioProject({
     <article
       ref={ref}
       id={project.id}
-      className={`reveal grid grid-cols-1 items-center gap-9 border-t border-espresso/15 py-10 lg:gap-14 lg:py-14 ${
+      className={`reveal grid scroll-mt-28 grid-cols-1 items-center gap-9 border-t border-espresso/15 py-10 lg:gap-14 lg:py-14 ${
         reversed
           ? "lg:grid-cols-[0.9fr_1.1fr]"
           : "lg:grid-cols-[1.1fr_0.9fr]"
@@ -187,6 +191,28 @@ function PortfolioProject({
             ))}
           </ul>
         </div>
+
+        {/* Live website — available only for active projects */}
+        {project.liveUrl && (
+          <div className="mt-7">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${project.name} live website (opens in a new tab)`}
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-quiet border border-espresso/20 px-6 py-3.5 text-[0.85rem] font-medium tracking-[0.02em] text-espresso transition-all duration-300 ease-quiet hover:border-espresso hover:bg-espresso/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso motion-reduce:transition-none sm:w-auto"
+            >
+              Visit live website
+
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300 ease-quiet group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                ↗
+              </span>
+            </a>
+          </div>
+        )}
       </div>
     </article>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function Contact() {
@@ -63,8 +64,8 @@ export default function Contact() {
 
           {/* Consultation CTA */}
           <div className="border-t border-gold/30 pt-6">
-            <a
-              href="mailto:hello@milav.studio?subject=Complimentary%20Consultation"
+            <Link
+              href="/contact"
               className="group inline-flex items-center justify-center gap-4 rounded-quiet bg-gold px-6 py-[0.95rem] text-[0.9rem] font-medium tracking-[0.02em] text-espresso transition-all duration-300 ease-quiet hover:-translate-y-px hover:bg-bone focus-visible:outline-gold"
             >
               Book a Consultation
@@ -75,7 +76,7 @@ export default function Contact() {
               >
                 ↗
               </span>
-            </a>
+            </Link>
 
             <p className="mt-5 text-[0.85rem] text-bone/65">
               Or reach out directly:

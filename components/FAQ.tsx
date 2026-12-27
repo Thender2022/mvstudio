@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "Do I need to provide my own text and images?",
     answer:
-      "We provide a content checklist, organize your materials, and include light text editing and image guidance in Essential and Professional projects. Extensive content writing and migrations may require additional pricing. Professional photography, standalone copywriting, and branding can be referred to creative specialists.",
+      "We provide a content checklist, organize your materials, and include light text editing and image guidance in Essential and Professional projects. Extensive content writing and migrations may require additional pricing. Professional photography, standalone copywriting, and logo or brand design are not services Mila V. Studio currently provides.",
   },
   {
     question: "Are hosting and domain costs included?",
@@ -45,9 +45,14 @@ const faqs = [
       "No. Our care plans are completely optional. You can manage your website independently or choose ongoing support starting at $50 per month. Your website development payment obligations remain separate from any monthly support arrangement.",
   },
   {
+    question: "How do monthly website updates work?",
+    answer:
+      "Care Essential includes up to 30 minutes of updates per month, Care Plus includes up to one hour, and Care Partner includes up to two hours. Update requests should be submitted as one consolidated list. Routine requests within your plan's scope and remaining allowance are completed within three business days, with priority turnaround within one business day for Care Partner clients. Complex technical issues may require additional assessment and scheduling.",
+  },
+  {
     question: "What happens if I need additional updates?",
     answer:
-      "Standalone technical assistance and minor updates are available at $50 per hour. If you have a care plan, we can complete eligible work within your monthly allowance. Larger development requests and work outside your agreed scope are quoted separately before proceeding.",
+      "Unused monthly update time does not roll over. Additional eligible work and standalone technical assistance are available at $50 per hour, with client approval before additional work begins. Larger development requests, custom features, and work outside your agreed scope are quoted separately before proceeding.",
   },
   {
     question: "Is the initial consultation really free?",

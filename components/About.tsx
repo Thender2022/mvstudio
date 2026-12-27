@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function About() {
@@ -17,7 +18,7 @@ export default function About() {
         {/* Founder photograph — temporary placeholder */}
         <div
           aria-hidden="true"
-          className="relative flex aspect-[4/5] w-full max-w-120 items-center justify-center overflow-hidden rounded-quiet border border-espresso/10 bg-bone"
+          className="relative mx-auto flex aspect-[4/5] w-full max-w-80 items-center justify-center overflow-hidden rounded-quiet border border-espresso/10 bg-bone sm:max-w-120 lg:mx-0"
         >
           <div className="text-center">
             <span className="mx-auto mb-4 block h-px w-10 bg-gold" />
@@ -44,19 +45,19 @@ export default function About() {
             Intentional by nature.
           </h2>
 
-          <p className="mb-5 max-w-[55ch] text-[1.05rem] leading-relaxed text-stone">
+          <p className="mb-5 max-w-[55ch] text-pretty text-base leading-relaxed text-stone sm:text-[1.05rem]">
             Mila V. Studio brings together creative thinking,
             hands-on development experience, and an understanding
             of how businesses operate.
           </p>
 
-          <p className="mb-5 max-w-[55ch] text-[1.05rem] leading-relaxed text-stone">
+          <p className="mb-5 max-w-[55ch] text-pretty text-base leading-relaxed text-stone sm:text-[1.05rem]">
             From custom e-commerce systems to managing websites
             for an operating retail business, our experience
             extends beyond the visual layer.
           </p>
 
-          <p className="max-w-[55ch] text-[1.05rem] leading-relaxed text-stone">
+          <p className="max-w-[55ch] text-pretty text-base leading-relaxed text-stone sm:text-[1.05rem]">
             Our goal is simple: to be a dependable digital partner,
             building thoughtful solutions that help businesses
             connect with their customers and move forward with
@@ -74,20 +75,20 @@ export default function About() {
             </p>
           </div>
 
-          {/* Temporary consultation link */}
-          <a
-            href="#contact"
-            className="group mt-7 inline-flex items-center gap-3 border-b border-gold/60 pb-1 text-[0.9rem] font-medium text-espresso transition-colors duration-300 hover:text-stone"
+          {/* About page link */}
+          <Link
+            href="/about"
+            className="group mt-7 inline-flex items-center gap-3 border-b border-gold/60 pb-1 text-[0.9rem] font-medium text-espresso transition-colors duration-300 hover:text-stone focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso"
           >
-            Let&apos;s start a conversation
+            Get to Know the Studio
 
             <span
               aria-hidden="true"
-              className="transition-transform duration-300 ease-quiet group-hover:translate-x-1"
+              className="transition-transform duration-300 ease-quiet group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none"
             >
               →
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

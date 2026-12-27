@@ -55,17 +55,17 @@ export default function Hero() {
 
         {/* Featured projects */}
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6">
-          {/* By Grace */}
+          {/* ByGrace */}
           <Link
             href="/work#by-grace"
-            aria-label="Explore the By Grace project"
+            aria-label="Explore the ByGrace project"
             className="group block rounded-quiet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             <figure>
               <div className="relative aspect-[16/9] overflow-hidden rounded-quiet border border-espresso/10 bg-bone-soft transition-colors duration-300 group-hover:border-gold">
                 <Image
                   src="/images/projects/grace.webp"
-                  alt="By Grace skateboard company e-commerce website"
+                  alt="ByGrace skateboard company e-commerce website"
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1259px) 50vw, 578px"
                   className="object-cover object-top transition-transform duration-700 ease-quiet group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
@@ -75,7 +75,7 @@ export default function Hero() {
               <figcaption className="mt-5">
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="inline-flex items-center gap-2 font-serif text-[1.65rem] font-medium transition-colors duration-300 group-hover:text-espresso/70">
-                    By Grace
+                    ByGrace
 
                     <span
                       aria-hidden="true"

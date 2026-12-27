@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useReveal } from "@/hooks/useReveal";
 
 const steps = [
@@ -41,19 +42,24 @@ function ProcessStep({
   return (
     <li
       ref={ref}
-      className="reveal border-t border-gold/60 pt-5"
+      className="reveal grid grid-cols-[2.75rem_1fr] items-start gap-3 border-t border-gold/60 pt-5 sm:block"
     >
-      <span className="mb-4 block font-serif text-[2rem] font-medium leading-none text-gold">
+      <span
+        aria-hidden="true"
+        className="block font-serif text-[2rem] font-medium leading-none text-gold sm:mb-4"
+      >
         {step.number}
       </span>
 
-      <h3 className="mb-3 text-[1.65rem] font-medium leading-tight">
-        {step.title}
-      </h3>
+      <div>
+        <h3 className="mb-2 text-[1.65rem] font-medium leading-tight sm:mb-3">
+          {step.title}
+        </h3>
 
-      <p className="max-w-[34ch] text-[0.95rem] leading-relaxed text-stone">
-        {step.description}
-      </p>
+        <p className="text-pretty text-[0.95rem] leading-relaxed text-stone sm:max-w-[34ch]">
+          {step.description}
+        </p>
+      </div>
     </li>
   );
 }
@@ -71,13 +77,14 @@ export default function Process() {
         {/* Section introduction */}
         <header
           ref={headerRef}
-          className="reveal mb-10"
+          className="reveal mb-8 sm:mb-10"
         >
           <p className="mb-5 flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-espresso/80">
             <span
               aria-hidden="true"
               className="h-px w-8 shrink-0 bg-gold"
             />
+
             How We Work
           </p>
 
@@ -85,14 +92,14 @@ export default function Process() {
             From conversation to launch.
           </h2>
 
-          <p className="max-w-[65ch] text-[1.05rem] leading-relaxed text-stone">
+          <p className="max-w-[65ch] text-pretty text-[1rem] leading-relaxed text-stone sm:text-[1.05rem]">
             A collaborative process with clear expectations,
             thoughtful decisions, and no unnecessary complications.
           </p>
         </header>
 
         {/* Project process */}
-        <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-7">
           {steps.map((step, index) => (
             <ProcessStep
               key={step.number}
@@ -105,26 +112,26 @@ export default function Process() {
         {/* Consultation invitation */}
         <div
           ref={footerRef}
-          className="reveal mt-9 flex flex-col items-start justify-between gap-5 border-t border-espresso/10 pt-6 sm:flex-row sm:items-center"
+          className="reveal mt-8 flex flex-col items-start justify-between gap-5 border-t border-espresso/10 pt-6 sm:mt-9 sm:flex-row sm:items-center"
         >
-          <p className="text-[0.9rem] text-stone">
+          <p className="text-pretty text-[0.9rem] text-stone">
             Every project begins with a complimentary conversation.
             No pressure, no obligation.
           </p>
 
-          <a
-            href="#contact"
-            className="group inline-flex shrink-0 items-center gap-3 border-b border-gold/60 pb-1 text-[0.9rem] font-medium text-espresso transition-colors duration-300 hover:text-stone"
+          <Link
+            href="/contact"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-quiet border-b border-gold/60 pb-1 text-[0.9rem] font-medium text-espresso transition-colors duration-300 hover:text-stone focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso motion-reduce:transition-none"
           >
             Start with a free consultation
 
             <span
               aria-hidden="true"
-              className="transition-transform duration-300 ease-quiet group-hover:translate-x-1"
+              className="transition-transform duration-300 ease-quiet group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none"
             >
               →
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>
